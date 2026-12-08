@@ -9,5 +9,4 @@ docs
 test-results
 playwright-report
 e2e
-dev.db
 *.log
