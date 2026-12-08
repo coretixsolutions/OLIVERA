@@ -10,8 +10,13 @@ function resolveDatasourceUrl(): string | undefined {
   // SQLite relative paths are resolved against the project's prisma directory
   // (where schema.prisma lives) so the runtime works regardless of cwd.
   const relative = filePath.replace(/^\.\//, "");
+  // Local .env uses "file:./dev.db" (resolved under prisma/); Vercel uses
+  // "file:./prisma/dev.db". Normalize both to "<root>/prisma/dev.db".
+  const normalized = relative.startsWith("prisma/")
+    ? relative
+    : `prisma/${relative}`;
   const absolute = path
-    .resolve(process.cwd(), "prisma", relative)
+    .resolve(process.cwd(), normalized)
     .replace(/\\/g, "/");
   return `file:${absolute}`;
 }
