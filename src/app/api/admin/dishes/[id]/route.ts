@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { Prisma } from "@/generated/prisma/client";
+import { Prisma } from "@prisma/client";
 import { requireApiRole } from "@/lib/roles";
 import { requireCsrf } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { round2 } from "@/lib/order";
-import type { Promotion } from "@/generated/prisma/client";
+import type { Promotion } from "@prisma/client";
 
 export type PromotionValidationResult = {
   ok: boolean;

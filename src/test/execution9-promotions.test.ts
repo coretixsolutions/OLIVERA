@@ -1,6 +1,6 @@
 import { describe, it, expect, afterAll } from "vitest";
 import { prisma } from "@/lib/prisma";
-import type { Promotion } from "@/generated/prisma/client";
+import type { Promotion } from "@prisma/client";
 import { round2 } from "@/lib/order";
 import {
   isPromotionActive,

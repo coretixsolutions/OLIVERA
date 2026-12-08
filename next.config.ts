@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": [
       "./prisma/dev.db",
-      "./src/generated/prisma/libquery_engine-rhel-openssl-3.0.x.so.node",
-      "./src/generated/prisma/libquery_engine-*.so.node",
+      "./node_modules/.prisma/client/libquery_engine-rhel-openssl-3.0.x.so.node",
+      "./node_modules/.prisma/client/libquery_engine-*.so.node",
     ],
   },
   cacheComponents: true,

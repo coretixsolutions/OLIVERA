@@ -1,5 +1,5 @@
 import path from "node:path";
-import { PrismaClient } from "../generated/prisma/client";
+import { PrismaClient } from "@prisma/client";
 
 function resolveDatasourceUrl(): string | undefined {
   const raw = process.env.DATABASE_URL;
