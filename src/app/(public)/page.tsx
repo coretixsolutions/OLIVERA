@@ -228,7 +228,16 @@ export default function HomePage() {
 }
 
 async function FeaturedSelections() {
-  const featured = (await getMenuItems({ featuredOnly: true })).slice(0, 3);
+  let featured: Awaited<ReturnType<typeof getMenuItems>> = [];
+  try {
+    featured = (await getMenuItems({ featuredOnly: true })).slice(0, 3);
+  } catch {
+    return (
+      <div className="text-text-secondary text-sm">
+        Featured selections are temporarily unavailable.
+      </div>
+    );
+  }
   return (
     <div className="grid gap-6 md:grid-cols-3">
       {featured.map((dish) => (

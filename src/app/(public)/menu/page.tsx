@@ -30,9 +30,17 @@ export default function MenuPage() {
 }
 
 async function MenuData() {
-  const [categories, items] = await Promise.all([
-    getCategories(),
-    getMenuItems(),
-  ]);
-  return <MenuBrowser categories={categories} items={items} />;
+  try {
+    const [categories, items] = await Promise.all([
+      getCategories(),
+      getMenuItems(),
+    ]);
+    return <MenuBrowser categories={categories} items={items} />;
+  } catch {
+    return (
+      <div className="text-text-secondary text-sm">
+        Menu is temporarily unavailable.
+      </div>
+    );
+  }
 }

@@ -7,14 +7,19 @@ import { prisma } from "@/lib/prisma";
 export default async function OffersPage() {
   await connection();
   const now = new Date();
-  const promos = await prisma.promotion.findMany({
-    where: {
-      isActive: true,
-      startsAt: { lte: now },
-      endsAt: { gte: now },
-    },
-    orderBy: { startsAt: "desc" },
-  });
+  let promos: Awaited<ReturnType<typeof prisma.promotion.findMany>> = [];
+  try {
+    promos = await prisma.promotion.findMany({
+      where: {
+        isActive: true,
+        startsAt: { lte: now },
+        endsAt: { gte: now },
+      },
+      orderBy: { startsAt: "desc" },
+    });
+  } catch {
+    promos = [];
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
