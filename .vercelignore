@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.agents
+.claude
+vendor
+logs
+docs
+test-results
+playwright-report
+e2e
+dev.db
+*.log
