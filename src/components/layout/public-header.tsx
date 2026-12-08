@@ -24,6 +24,13 @@ const links = [
 const demoAccessEnabled =
   process.env.NEXT_PUBLIC_DEMO_ACCESS_ENABLED !== "false";
 
+const demoCredentials = [
+  { role: "Admin", email: "admin@olivera.demo" },
+  { role: "Cashier", email: "cashier@olivera.demo" },
+  { role: "Kitchen", email: "kitchen@olivera.demo" },
+];
+const demoPassword = "Demo123!";
+
 export function PublicHeader() {
   const [open, setOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
@@ -105,6 +112,30 @@ export function PublicHeader() {
                     interfaces are accessed through appropriately secured,
                     role-restricted access paths.
                   </p>
+                  <div className="border-border mt-2 rounded-md border bg-brand-background/40 p-2">
+                    <p className="text-text-muted text-[10px] font-semibold tracking-[0.08em] uppercase">
+                      Demo credentials (all roles)
+                    </p>
+                    <ul className="mt-1.5 space-y-1 text-xs">
+                      {demoCredentials.map((c) => (
+                        <li
+                          key={c.email}
+                          className="text-text-secondary flex items-center justify-between gap-2"
+                        >
+                          <span className="font-medium">{c.role}</span>
+                          <code className="text-text-primary font-mono text-[11px]">
+                            {c.email}
+                          </code>
+                        </li>
+                      ))}
+                      <li className="text-text-secondary flex items-center justify-between gap-2 border-t border-border/60 pt-1">
+                        <span className="font-medium">Password</span>
+                        <code className="text-text-primary font-mono text-[11px]">
+                          {demoPassword}
+                        </code>
+                      </li>
+                    </ul>
+                  </div>
                   <div className="border-border mt-3 flex flex-col gap-1 border-t pt-2">
                     <Link
                       role="menuitem"
@@ -183,6 +214,30 @@ export function PublicHeader() {
                   Portfolio demonstration only. Administrative and kitchen
                   interfaces require authenticated, role-restricted access.
                 </p>
+                <div className="border-border mt-2 rounded-md border bg-brand-background/40 p-2">
+                  <p className="text-text-muted text-[10px] font-semibold tracking-[0.08em] uppercase">
+                    Demo credentials (all roles)
+                  </p>
+                  <ul className="mt-1.5 space-y-1 text-xs">
+                    {demoCredentials.map((c) => (
+                      <li
+                        key={c.email}
+                        className="text-text-secondary flex items-center justify-between gap-2"
+                      >
+                        <span className="font-medium">{c.role}</span>
+                        <code className="text-text-primary font-mono text-[11px]">
+                          {c.email}
+                        </code>
+                      </li>
+                    ))}
+                    <li className="text-text-secondary flex items-center justify-between gap-2 border-t border-border/60 pt-1">
+                      <span className="font-medium">Password</span>
+                      <code className="text-text-primary font-mono text-[11px]">
+                        {demoPassword}
+                      </code>
+                    </li>
+                  </ul>
+                </div>
                 <div className="mt-2 flex flex-col gap-2">
                   <Link
                     href="/admin"
